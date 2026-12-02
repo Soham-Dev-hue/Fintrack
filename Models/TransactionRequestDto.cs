@@ -2,7 +2,7 @@
 
 namespace FinTrack.Api.Models
 {
-    public class TransactionRequestDto
+    public class CreateTransactionRequest
     {
         public int? Id { get; set; }
         [Required]
@@ -16,6 +16,6 @@ namespace FinTrack.Api.Models
         public decimal Amount { get; set; }
         [Required(ErrorMessage = "Category is Required")]
         [StringLength(100,MinimumLength=3, ErrorMessage = "Category Name should be within 50 Characters")]
-        public string Decription { get; set; }
+        public string Description { get; set; }
     }
 }

@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using FinTrack.Api.Models;
+using FinTrack.Api.Repositories.Interfaces;
+using FinTrack.Api.Services.Interfaces;
+using FinTrack.Api.Helpers;
 
 namespace FinTrack.Api.Controllers
 {
@@ -7,6 +10,12 @@ namespace FinTrack.Api.Controllers
     [Route("api/[controller]")]
     public class TransactionsController : ControllerBase
     {
+
+        private readonly ITransactionService _service;
+        public TransactionsController(ITransactionService service)
+        {
+            _service = service;
+        }
         private readonly List<Transaction> transactions = new()
         {
             new Transaction
@@ -145,5 +154,29 @@ namespace FinTrack.Api.Controllers
                                    new { id = t.Id },
                                    t);
         }
+        public ApiResponseClass<IList<Transaction>>GetAll()
+        {
+
+            var finalResponse = new ApiResponseClass<IList<Transaction>>(false,null,"500");
+            try
+            {
+                var res = _service.GetAll();
+                if (res!=null)
+                {
+                    finalResponse.Success = true;
+                    finalResponse.Data = res;
+                    finalResponse.Status = "200";
+                }
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
+            return finalResponse;
+
+
+        }
+
+
     }
 }
